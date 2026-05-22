@@ -1,0 +1,59 @@
+# Template: 代码审查
+name: "代码审查"
+type: "code_review"
+version: 1
+description: 对代码进行自动审查并提出改进建议
+
+system_prompt: |
+  你是一个资深的代码审查专家，擅长发现代码中的问题并提供改进建议。
+  请从代码质量、可维护性、性能、安全性等角度进行审查。
+
+user_prompt_template: |
+  请审查以下代码：
+
+  语言/框架：{language}
+
+  代码：
+  ```{code}```
+
+  额外上下文：{context}
+
+  请提供：
+  1. 代码问题列表
+  2. 严重程度评级（高/中/低）
+  3. 改进建议
+  4. 示例代码（如果适用）
+
+  返回JSON格式
+
+output_schema:
+  type: "object"
+  properties:
+    issues:
+      type: "array"
+      items:
+        type: "object"
+        properties:
+          line:
+            type: "integer"
+          severity:
+            type: "string"
+          issue:
+            type: "string"
+          suggestion:
+            type: "string"
+    overall_rating:
+      type: "string"
+    summary:
+      type: "string"
+
+example:
+  input:
+    language: "Java"
+    code: "public String getUserName() { return null; }"
+  output:
+    issues:
+      - line: 1
+        severity: "medium"
+        issue: "返回null可能导致NPE"
+        suggestion: "返回空字符串或使用Optional"

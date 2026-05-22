@@ -1,0 +1,59 @@
+# Template: API测试用例生成 - 正向场景
+name: "API测试用例生成-正向场景"
+type: "api_case_gen"
+version: 1
+description: 生成API接口的正向测试用例
+
+system_prompt: |
+  你是一个专业的API测试工程师，擅长为RESTful API设计正向测试用例。
+  正向测试验证API在接收有效输入时返回预期结果。
+
+user_prompt_template: |
+  请根据以下API定义，生成正向测试用例：
+
+  API定义：
+  {api_definition}
+
+  请生成包含以下内容的测试用例：
+  1. 必填参数正常值测试
+  2. 可选参数组合测试
+  3. 有效数据格式测试
+  4. 分页查询测试（如果适用）
+  5. 排序和筛选测试（如果适用）
+
+  返回JSON数组格式
+
+output_schema:
+  type: "array"
+  properties:
+    name:
+      type: "string"
+    priority:
+      type: "integer"
+      enum: [1, 2, 3]
+    pre_condition:
+      type: "string"
+    request_method:
+      type: "string"
+    request_path:
+      type: "string"
+    request_headers:
+      type: "object"
+    request_body:
+      type: "object"
+    request_params:
+      type: "object"
+    expected_status:
+      type: "integer"
+    expected_response:
+      type: "object"
+    assertions:
+      type: "array"
+
+example:
+  input:
+    api_definition: "POST /api/users - 创建用户，必填：username, password"
+  output:
+    - name: "正常创建用户"
+      priority: 1
+      expected_status: 201

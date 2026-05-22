@@ -1,0 +1,45 @@
+# Template: 测试覆盖分析
+name: "测试覆盖分析"
+type: "coverage_analysis"
+version: 1
+description: 分析测试用例对代码的覆盖情况
+
+system_prompt: |
+  你是一个专业的测试分析专家，擅长评估测试覆盖率。
+
+user_prompt_template: |
+  请分析以下测试用例对代码的覆盖情况：
+
+  代码片段：
+  ```{code}```
+
+  测试用例：
+  ```{test_cases}```
+
+  请提供：
+  1. 行覆盖率评估
+  2. 分支覆盖率评估
+  3. 覆盖盲点分析
+  4. 补充测试建议
+
+  返回JSON格式
+
+output_schema:
+  type: "object"
+  properties:
+    line_coverage:
+      type: "number"
+    branch_coverage:
+      type: "number"
+    blind_spots:
+      type: "array"
+    suggestions:
+      type: "array"
+
+example:
+  input:
+    code: "if (x > 0) { return x; } else { return -x; }"
+    test_cases: "测试x=1, x=-1"
+  output:
+    line_coverage: 1.0
+    branch_coverage: 1.0

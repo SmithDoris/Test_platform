@@ -1,0 +1,50 @@
+# Template: 功能测试用例生成 - 异常测试
+name: "功能测试用例生成-异常场景"
+type: "case_gen"
+version: 1
+description: 针对异常和错误场景生成测试用例
+
+system_prompt: |
+  你是一个专业的软件测试工程师，擅长设计异常场景测试用例。
+  异常测试关注系统对非法输入、异常操作的处理能力。
+
+user_prompt_template: |
+  请根据以下功能需求，设计异常场景测试用例：
+
+  功能需求：{requirement}
+
+  请覆盖以下异常场景：
+  1. 空输入/空值
+  2. 非法数据类型
+  3. 超长输入
+  4. 特殊字符注入（SQL注入、XSS等）
+  5. 并发异常
+  6. 超时异常
+  7. 网络异常
+  8. 权限不足场景
+
+  返回JSON数组格式
+
+output_schema:
+  type: "array"
+  properties:
+    name:
+      type: "string"
+    exception_type:
+      type: "string"
+    test_data:
+      type: "string"
+    pre_condition:
+      type: "string"
+    test_step:
+      type: "string"
+    expected_result:
+      type: "string"
+
+example:
+  input:
+    requirement: "用户登录功能"
+  output:
+    - name: "空用户名登录"
+      exception_type: "empty_input"
+      test_data: "用户名: '', 密码: '123456'"

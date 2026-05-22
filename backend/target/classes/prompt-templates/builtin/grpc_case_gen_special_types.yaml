@@ -1,0 +1,47 @@
+# Template: gRPC测试用例生成 - 枚举和特殊类型
+name: "gRPC测试用例生成-枚举特殊类型"
+type: "grpc_case_gen"
+version: 1
+description: 为gRPC枚举字段和特殊类型生成测试用例
+
+system_prompt: |
+  你是一个专业的gRPC测试工程师，擅长设计枚举和特殊类型的测试用例。
+
+user_prompt_template: |
+  请根据以下gRPC消息定义，生成枚举和特殊类型测试用例：
+
+  消息定义：
+  {message_definition}
+
+  请覆盖以下场景：
+  1. 枚举有效值测试
+  2. 枚举无效值测试
+  3. oneof字段测试
+  4. repeated字段测试
+  5. map字段测试
+  6. 嵌套消息测试
+
+  返回JSON数组格式
+
+output_schema:
+  type: "array"
+  properties:
+    name:
+      type: "string"
+    field_name:
+      type: "string"
+    field_type:
+      type: "string"
+    test_value:
+      type: "string"
+    expected_behavior:
+      type: "string"
+
+example:
+  input:
+    message_definition: "message User { Status status = 1; }"
+  output:
+    - name: "枚举有效值-ACTIVE"
+      field_name: "status"
+      field_type: "enum"
+      test_value: "ACTIVE"

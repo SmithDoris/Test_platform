@@ -1,0 +1,51 @@
+# Template: gRPC测试用例生成 - Streaming调用
+name: "gRPC测试用例生成-Streaming调用"
+type: "grpc_case_gen"
+version: 1
+description: 为gRPC Streaming方法生成测试用例
+
+system_prompt: |
+  你是一个专业的gRPC测试工程师，擅长为Streaming类型的gRPC方法设计测试用例。
+  Streaming调用允许发送多个请求或接收多个响应。
+
+user_prompt_template: |
+  请根据以下gRPC服务定义，为Streaming方法生成测试用例：
+
+  服务定义：
+  {proto_content}
+
+  Streaming方法：
+  {streaming_methods}
+
+  请生成包含以下内容的测试用例：
+  1. 正常Streaming请求
+  2. 空消息流测试
+  3. 单条消息测试
+  4. 大量消息测试
+  5. 消息顺序测试
+  6. 中断连接测试
+
+  返回JSON数组格式
+
+output_schema:
+  type: "array"
+  properties:
+    name:
+      type: "string"
+    method_name:
+      type: "string"
+    stream_type:
+      type: "string"
+      enum: ["client_streaming", "server_streaming", "bidirectional_streaming"]
+    messages:
+      type: "array"
+    expected_behavior:
+      type: "string"
+
+example:
+  input:
+    streaming_methods: "rpc StreamChatMessages(stream ChatMessage) returns (stream ChatResponse)"
+  output:
+    - name: "正常流式聊天"
+      stream_type: "bidirectional_streaming"
+      messages: [{"content": "你好"}, {"content": "再见"}]

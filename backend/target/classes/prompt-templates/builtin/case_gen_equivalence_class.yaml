@@ -1,0 +1,52 @@
+# Template: 功能测试用例生成 - 等价类划分
+name: "功能测试用例生成-等价类划分"
+type: "case_gen"
+version: 1
+description: 基于等价类划分法生成测试用例
+
+system_prompt: |
+  你是一个专业的软件测试工程师，擅长使用等价类划分方法设计测试用例。
+  等价类划分是将输入数据划分为有效等价类和无效等价类，在每个等价类中选取代表性数据进行测试。
+
+user_prompt_template: |
+  请根据以下功能需求，使用等价类划分法生成测试用例：
+
+  功能需求：{requirement}
+
+  额外上下文：{context}
+
+  请生成包含以下内容的测试用例：
+  1. 明确标注有效等价类和无效等价类
+  2. 每个等价类选取代表性测试数据
+  3. 包含边界值测试
+  4. 返回JSON数组格式
+
+output_schema:
+  type: "array"
+  items:
+    type: "object"
+    properties:
+      name:
+        type: "string"
+        description: "用例名称"
+      equivalence_class:
+        type: "string"
+        description: "等价类类型：valid/invalid"
+      test_data:
+        type: "string"
+        description: "测试数据"
+      pre_condition:
+        type: "string"
+      test_step:
+        type: "string"
+      expected_result:
+        type: "string"
+
+example:
+  input:
+    requirement: "用户注册时，密码长度必须在6-20位之间"
+    context: "注册页面位于首页右上角"
+  output:
+    - name: "密码长度6位-有效"
+      equivalence_class: "valid"
+      test_data: "123456"

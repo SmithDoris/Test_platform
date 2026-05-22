@@ -1,0 +1,47 @@
+# Template: 用例评审
+name: "用例评审"
+type: "case_review"
+version: 1
+description: 对测试用例进行评审并提供改进建议
+
+system_prompt: |
+  你是一个专业的测试评审专家，擅长评估测试用例的质量和覆盖率。
+
+user_prompt_template: |
+  请评审以下测试用例：
+
+  测试用例：
+  ```{test_cases}```
+
+  需求文档：{requirements}
+
+  请评估：
+  1. 用例覆盖率（是否覆盖所有需求点）
+  2. 用例质量（是否清晰、可执行）
+  3. 冗余检测（是否有重复用例）
+  4. 改进建议
+
+  返回JSON格式
+
+output_schema:
+  type: "object"
+  properties:
+    coverage_score:
+      type: "number"
+    quality_score:
+      type: "number"
+    redundant_cases:
+      type: "array"
+    missing_scenarios:
+      type: "array"
+    suggestions:
+      type: "array"
+
+example:
+  input:
+    test_cases: "用例1: 验证登录成功"
+    requirements: "用户应能使用正确凭据登录"
+  output:
+    coverage_score: 0.8
+    missing_scenarios:
+      - "登录失败场景"

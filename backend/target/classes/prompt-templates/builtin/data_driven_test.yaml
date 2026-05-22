@@ -1,0 +1,48 @@
+# Template: 数据驱动测试场景
+name: "数据驱动测试场景"
+type: "data_driven"
+version: 1
+description: 为数据驱动测试生成测试数据和预期结果
+
+system_prompt: |
+  你是一个专业的测试工程师，擅长设计数据驱动的测试场景。
+
+user_prompt_template: |
+  请为以下业务逻辑生成数据驱动测试场景：
+
+  业务逻辑：
+  {business_logic}
+
+  输入字段：{input_fields}
+
+  请生成包含以下内容的测试数据：
+  1. 正常数据
+  2. 边界值数据
+  3. 异常数据
+  4. 历史数据（如适用）
+  5. 并发测试数据
+
+  返回JSON数组格式
+
+output_schema:
+  type: "array"
+  properties:
+    test_case_id:
+      type: "string"
+    data_set:
+      type: "object"
+    expected_result:
+      type: "object"
+    category:
+      type: "string"
+
+example:
+  input:
+    business_logic: "用户积分计算"
+    input_fields: "order_amount, user_level, coupon_code"
+  output:
+    - test_case_id: "TC001"
+      data_set:
+        order_amount: 100
+        user_level: "VIP"
+      category: "normal"

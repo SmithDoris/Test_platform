@@ -1,0 +1,50 @@
+# Template: API测试用例生成 - 安全测试
+name: "API测试用例生成-安全测试"
+type: "api_case_gen"
+version: 1
+description: 生成API接口的安全测试用例
+
+system_prompt: |
+  你是一个专业的安全测试工程师，擅长设计API安全测试用例。
+  安全测试验证API对常见安全威胁的防护能力。
+
+user_prompt_template: |
+  请根据以下API定义，生成安全测试用例：
+
+  API定义：
+  {api_definition}
+
+  请覆盖以下安全测试场景：
+  1. SQL注入测试
+  2. XSS跨站脚本测试
+  3. CSRF跨站请求伪造
+  4. 敏感信息泄露
+  5. 暴力破解防护
+  6. 越权访问测试
+  7. 认证令牌测试
+  8. 敏感数据加密传输
+
+  返回JSON数组格式
+
+output_schema:
+  type: "array"
+  properties:
+    name:
+      type: "string"
+    security_type:
+      type: "string"
+    payload:
+      type: "string"
+    expected_status:
+      type: "integer"
+    validation:
+      type: "string"
+
+example:
+  input:
+    api_definition: "GET /api/users?id=1 - 查询用户"
+  output:
+    - name: "SQL注入测试-OR 1=1"
+      security_type: "sql_injection"
+      payload: "id=1 OR 1=1"
+      expected_status: 400

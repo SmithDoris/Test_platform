@@ -1,0 +1,55 @@
+# Template: API测试用例生成 - 异常场景
+name: "API测试用例生成-异常场景"
+type: "api_case_gen"
+version: 1
+description: 生成API接口的异常测试用例
+
+system_prompt: |
+  你是一个专业的API测试工程师，擅长设计API异常场景测试用例。
+  异常测试验证API对错误输入的容错能力。
+
+user_prompt_template: |
+  请根据以下API定义，生成异常场景测试用例：
+
+  API定义：
+  {api_definition}
+
+  请覆盖以下异常场景：
+  1. 必填参数缺失
+  2. 参数类型错误
+  3. 参数格式错误
+  4. 参数值越界
+  5. 认证失败
+  6. 权限不足
+  7. 资源不存在
+  8. 重复操作
+
+  返回JSON数组格式
+
+output_schema:
+  type: "array"
+  properties:
+    name:
+      type: "string"
+    priority:
+      type: "integer"
+    test_type:
+      type: "string"
+    request_body:
+      type: "object"
+    expected_status:
+      type: "integer"
+    expected_error_code:
+      type: "string"
+    expected_message:
+      type: "string"
+
+example:
+  input:
+    api_definition: "POST /api/users - 创建用户"
+  output:
+    - name: "用户名缺失"
+      test_type: "missing_param"
+      request_body: {"password": "123456"}
+      expected_status: 400
+      expected_error_code: "INVALID_PARAMETER"

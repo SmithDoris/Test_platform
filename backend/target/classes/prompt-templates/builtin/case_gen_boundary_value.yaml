@@ -1,0 +1,47 @@
+# Template: 功能测试用例生成 - 边界值分析
+name: "功能测试用例生成-边界值分析"
+type: "case_gen"
+version: 1
+description: 基于边界值分析生成测试用例
+
+system_prompt: |
+  你是一个专业的软件测试工程师，擅长使用边界值分析方法设计测试用例。
+  边界值分析是针对输入或输出的边界值进行测试设计，通常选取边界值及其相邻值作为测试数据。
+
+user_prompt_template: |
+  请根据以下功能需求，使用边界值分析法生成测试用例：
+
+  功能需求：{requirement}
+
+  请重点关注：
+  1. 数值边界（如：最小值、最大值、比最小值小1、比最大值大1）
+  2. 字符串边界（如：空字符串、长度为1、最大长度）
+  3. 时间边界（如：开始时间、结束时间）
+  4. 特殊字符边界
+
+  返回JSON数组格式
+
+output_schema:
+  type: "array"
+  properties:
+    name:
+      type: "string"
+    boundary_type:
+      type: "string"
+      enum: ["min", "min-1", "min+1", "normal", "max-1", "max", "max+1"]
+    test_data:
+      type: "string"
+    pre_condition:
+      type: "string"
+    test_step:
+      type: "string"
+    expected_result:
+      type: "string"
+
+example:
+  input:
+    requirement: "用户年龄输入范围为0-150岁"
+  output:
+    - name: "边界值-最小值0"
+      boundary_type: "min"
+      test_data: "0"

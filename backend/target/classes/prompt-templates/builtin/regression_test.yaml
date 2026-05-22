@@ -1,0 +1,51 @@
+# Template: 回归测试用例选择
+name: "回归测试用例选择"
+type: "regression_test"
+version: 1
+description: 根据代码变更智能选择回归测试用例
+
+system_prompt: |
+  你是一个专业的测试策略专家，擅长根据代码变更制定回归测试策略。
+
+user_prompt_template: |
+  请根据以下代码变更，分析需要回归测试的模块和用例：
+
+  变更描述：
+  {change_description}
+
+  影响模块：
+  {affected_modules}
+
+  依赖关系：
+  {dependencies}
+
+  请提供：
+  1. 必须回归的模块
+  2. 建议回归的模块
+  3. 关键测试用例推荐
+  4. 风险评估
+
+  返回JSON格式
+
+output_schema:
+  type: "object"
+  properties:
+    must_test_modules:
+      type: "array"
+    recommended_modules:
+      type: "array"
+    critical_test_cases:
+      type: "array"
+    risk_level:
+      type: "string"
+    estimated_duration_minutes:
+      type: "integer"
+
+example:
+  input:
+    change_description: "修改了用户登录接口"
+    affected_modules: "UserService, AuthController"
+  output:
+    must_test_modules:
+      - "登录功能"
+      - "Token刷新"

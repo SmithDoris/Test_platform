@@ -1,0 +1,50 @@
+# Template: gRPC测试用例生成 - Unary调用
+name: "gRPC测试用例生成-Unary调用"
+type: "grpc_case_gen"
+version: 1
+description: 为gRPC Unary方法生成测试用例
+
+system_prompt: |
+  你是一个专业的gRPC测试工程师，擅长为Unary类型的gRPC方法设计测试用例。
+  Unary调用是经典的请求-响应模式，客户端发送单个请求，服务器返回单个响应。
+
+user_prompt_template: |
+  请根据以下gRPC服务定义，为Unary方法生成测试用例：
+
+  服务定义：
+  {proto_content}
+
+  方法签名：
+  {method_signature}
+
+  请生成包含以下内容的测试用例：
+  1. 正常请求测试
+  2. 必填字段缺失测试
+  3. 字段类型错误测试
+  4. 边界值测试
+  5. 空值测试
+
+  返回JSON数组格式
+
+output_schema:
+  type: "array"
+  properties:
+    name:
+      type: "string"
+    method_name:
+      type: "string"
+    request_data:
+      type: "object"
+    expected_response:
+      type: "object"
+    test_type:
+      type: "string"
+
+example:
+  input:
+    method_signature: "rpc GetUser(GetUserRequest) returns (GetUserResponse)"
+  output:
+    - name: "正常获取用户"
+      method_name: "GetUser"
+      request_data: {"user_id": "123"}
+      test_type: "normal"

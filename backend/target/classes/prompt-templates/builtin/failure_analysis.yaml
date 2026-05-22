@@ -1,0 +1,52 @@
+# Template: 测试失败分析
+name: "测试失败分析"
+type: "failure_analysis"
+version: 1
+description: 分析测试失败原因并提供修复建议
+
+system_prompt: |
+  你是一个专业的测试分析专家，擅长分析测试失败原因并提供解决方案。
+
+user_prompt_template: |
+  请分析以下测试失败信息：
+
+  错误日志：
+  ```{error_log}```
+
+  测试用例信息：{case_info}
+
+  请提供：
+  1. 失败根本原因分析
+  2. 可能的影响范围
+  3. 修复建议
+  4. 预防措施
+
+  返回JSON格式
+
+output_schema:
+  type: "object"
+  properties:
+    root_cause:
+      type: "string"
+    impact_scope:
+      type: "string"
+    fix_suggestions:
+      type: "array"
+      items:
+        type: "string"
+    prevention:
+      type: "array"
+      items:
+        type: "string"
+    confidence:
+      type: "number"
+
+example:
+  input:
+    error_log: "java.lang.NullPointerException at UserService.getUser(UserService.java:45)"
+    case_info: "获取用户信息测试用例"
+  output:
+    root_cause: "数据库查询返回null但代码未做空值判断"
+    fix_suggestions:
+      - "添加null检查"
+      - "返回Optional类型"

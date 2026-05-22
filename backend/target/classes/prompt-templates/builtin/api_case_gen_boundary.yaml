@@ -1,0 +1,47 @@
+# Template: API测试用例生成 - 边界值测试
+name: "API测试用例生成-边界值测试"
+type: "api_case_gen"
+version: 1
+description: 为API接口参数生成边界值测试用例
+
+system_prompt: |
+  你是一个专业的API测试工程师，擅长设计边界值测试用例。
+  边界值测试关注参数的最大值、最小值以及临界值。
+
+user_prompt_template: |
+  请根据以下API定义，生成边界值测试用例：
+
+  API定义：
+  {api_definition}
+
+  请重点测试：
+  1. 字符串长度边界（最小、最大）
+  2. 数值范围边界（最小、最大、比最小小1、比最大大1）
+  3. 分页参数边界（page=1, pageSize=最大等）
+  4. 日期时间边界
+  5. 数组长度边界
+
+  返回JSON数组格式
+
+output_schema:
+  type: "array"
+  properties:
+    name:
+      type: "string"
+    param_name:
+      type: "string"
+    boundary_type:
+      type: "string"
+    test_value:
+      type: "string"
+    expected_behavior:
+      type: "string"
+
+example:
+  input:
+    api_definition: "GET /api/users?page=1&pageSize=20"
+  output:
+    - name: "页码为1"
+      param_name: "page"
+      boundary_type: "min"
+      test_value: "1"

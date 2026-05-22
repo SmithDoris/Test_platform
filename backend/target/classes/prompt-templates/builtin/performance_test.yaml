@@ -1,0 +1,52 @@
+# Template: 性能测试场景生成
+name: "性能测试场景生成"
+type: "performance_test"
+version: 1
+description: 生成性能测试场景和参数
+
+system_prompt: |
+  你是一个专业的性能测试工程师，擅长设计性能测试场景。
+
+user_prompt_template: |
+  请为以下接口生成性能测试场景：
+
+  接口定义：
+  {api_definition}
+
+  性能要求：
+  {performance_requirements}
+
+  请生成包含以下内容的测试场景：
+  1. 基准测试场景
+  2. 负载测试场景
+  3. 压力测试场景
+  4. 稳定性测试场景
+  5. 并发用户数建议
+
+  返回JSON数组格式
+
+output_schema:
+  type: "array"
+  properties:
+    name:
+      type: "string"
+    test_type:
+      type: "string"
+    virtual_users:
+      type: "integer"
+    duration_seconds:
+      type: "integer"
+    ramp_up_seconds:
+      type: "integer"
+    expected_tps:
+      type: "number"
+    expected_response_time:
+      type: "object"
+
+example:
+  input:
+    api_definition: "GET /api/users - 获取用户列表"
+  output:
+    - name: "基准测试"
+      test_type: "baseline"
+      virtual_users: 10
